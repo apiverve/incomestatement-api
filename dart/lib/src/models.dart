@@ -64,9 +64,11 @@ class IncomestatementData {
   String? filingType;
   String? filingDate;
   String? periodEnd;
+  String? periodType;
   IncomestatementDataIncome? income;
   IncomestatementDataMargins? margins;
   IncomestatementDataGrowth? growth;
+  IncomestatementDataFourthquarter? fourthQuarter;
   IncomestatementDataFormatted? formatted;
 
   IncomestatementData({
@@ -78,9 +80,11 @@ class IncomestatementData {
     this.filingType,
     this.filingDate,
     this.periodEnd,
+    this.periodType,
     this.income,
     this.margins,
     this.growth,
+    this.fourthQuarter,
     this.formatted,
   });
 
@@ -93,9 +97,11 @@ class IncomestatementData {
       filingType: json['filingType'],
       filingDate: json['filingDate'],
       periodEnd: json['periodEnd'],
+      periodType: json['periodType'],
       income: json['income'] != null ? IncomestatementDataIncome.fromJson(json['income']) : null,
       margins: json['margins'] != null ? IncomestatementDataMargins.fromJson(json['margins']) : null,
       growth: json['growth'] != null ? IncomestatementDataGrowth.fromJson(json['growth']) : null,
+      fourthQuarter: json['fourthQuarter'] != null ? IncomestatementDataFourthquarter.fromJson(json['fourthQuarter']) : null,
       formatted: json['formatted'] != null ? IncomestatementDataFormatted.fromJson(json['formatted']) : null,
     );
 }
@@ -104,6 +110,7 @@ class IncomestatementDataIncome {
   num? revenue;
   num? costOfRevenue;
   num? grossProfit;
+  bool? grossProfitDerived;
   num? operatingIncome;
   num? netIncome;
   num? eps;
@@ -123,6 +130,7 @@ class IncomestatementDataIncome {
     this.revenue,
     this.costOfRevenue,
     this.grossProfit,
+    this.grossProfitDerived,
     this.operatingIncome,
     this.netIncome,
     this.eps,
@@ -143,6 +151,7 @@ class IncomestatementDataIncome {
       revenue: json['revenue'],
       costOfRevenue: json['costOfRevenue'],
       grossProfit: json['grossProfit'],
+      grossProfitDerived: json['grossProfitDerived'],
       operatingIncome: json['operatingIncome'],
       netIncome: json['netIncome'],
       eps: json['eps'],
@@ -182,9 +191,9 @@ class IncomestatementDataMargins {
 }
 
 class IncomestatementDataGrowth {
-  dynamic revenueYoY;
-  dynamic netIncomeYoY;
-  dynamic epsYoY;
+  num? revenueYoY;
+  num? netIncomeYoY;
+  num? epsYoY;
 
   IncomestatementDataGrowth({
     this.revenueYoY,
@@ -196,6 +205,36 @@ class IncomestatementDataGrowth {
       revenueYoY: json['revenueYoY'],
       netIncomeYoY: json['netIncomeYoY'],
       epsYoY: json['epsYoY'],
+    );
+}
+
+class IncomestatementDataFourthquarter {
+  String? periodStart;
+  String? periodEnd;
+  num? revenue;
+  num? costOfRevenue;
+  num? grossProfit;
+  num? operatingIncome;
+  num? netIncome;
+
+  IncomestatementDataFourthquarter({
+    this.periodStart,
+    this.periodEnd,
+    this.revenue,
+    this.costOfRevenue,
+    this.grossProfit,
+    this.operatingIncome,
+    this.netIncome,
+  });
+
+  factory IncomestatementDataFourthquarter.fromJson(Map<String, dynamic> json) => IncomestatementDataFourthquarter(
+      periodStart: json['periodStart'],
+      periodEnd: json['periodEnd'],
+      revenue: json['revenue'],
+      costOfRevenue: json['costOfRevenue'],
+      grossProfit: json['grossProfit'],
+      operatingIncome: json['operatingIncome'],
+      netIncome: json['netIncome'],
     );
 }
 
