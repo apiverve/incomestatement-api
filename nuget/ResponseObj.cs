@@ -56,14 +56,20 @@ namespace APIVerve.API.IncomeStatement
         [JsonProperty("periodEnd")]
         public DateTimeOffset? PeriodEnd { get; set; }
 
+        [JsonProperty("periodType")]
+        public string PeriodType { get; set; }
+
         [JsonProperty("income")]
-        public Dictionary<string, double?> Income { get; set; }
+        public Income Income { get; set; }
 
         [JsonProperty("margins")]
         public Margins Margins { get; set; }
 
         [JsonProperty("growth")]
         public Growth Growth { get; set; }
+
+        [JsonProperty("fourthQuarter")]
+        public FourthQuarter FourthQuarter { get; set; }
 
         [JsonProperty("formatted")]
         public Formatted Formatted { get; set; }
@@ -84,16 +90,97 @@ namespace APIVerve.API.IncomeStatement
         public string NetIncome { get; set; }
     }
 
+    public partial class FourthQuarter
+    {
+        [JsonProperty("periodStart")]
+        public DateTimeOffset? PeriodStart { get; set; }
+
+        [JsonProperty("periodEnd")]
+        public DateTimeOffset? PeriodEnd { get; set; }
+
+        [JsonProperty("revenue")]
+        public long? Revenue { get; set; }
+
+        [JsonProperty("costOfRevenue")]
+        public long? CostOfRevenue { get; set; }
+
+        [JsonProperty("grossProfit")]
+        public long? GrossProfit { get; set; }
+
+        [JsonProperty("operatingIncome")]
+        public long? OperatingIncome { get; set; }
+
+        [JsonProperty("netIncome")]
+        public long? NetIncome { get; set; }
+    }
+
     public partial class Growth
     {
         [JsonProperty("revenueYoY")]
-        public object RevenueYoY { get; set; }
+        public double? RevenueYoY { get; set; }
 
         [JsonProperty("netIncomeYoY")]
-        public object NetIncomeYoY { get; set; }
+        public long? NetIncomeYoY { get; set; }
 
         [JsonProperty("epsYoY")]
-        public object EpsYoY { get; set; }
+        public double? EpsYoY { get; set; }
+    }
+
+    public partial class Income
+    {
+        [JsonProperty("revenue")]
+        public long? Revenue { get; set; }
+
+        [JsonProperty("costOfRevenue")]
+        public long? CostOfRevenue { get; set; }
+
+        [JsonProperty("grossProfit")]
+        public long? GrossProfit { get; set; }
+
+        [JsonProperty("grossProfitDerived")]
+        public bool? GrossProfitDerived { get; set; }
+
+        [JsonProperty("operatingIncome")]
+        public long? OperatingIncome { get; set; }
+
+        [JsonProperty("netIncome")]
+        public long? NetIncome { get; set; }
+
+        [JsonProperty("eps")]
+        public double? Eps { get; set; }
+
+        [JsonProperty("epsBasic")]
+        public double? EpsBasic { get; set; }
+
+        [JsonProperty("sharesOutstanding")]
+        public long? SharesOutstanding { get; set; }
+
+        [JsonProperty("sharesOutstandingBasic")]
+        public long? SharesOutstandingBasic { get; set; }
+
+        [JsonProperty("researchAndDevelopment")]
+        public long? ResearchAndDevelopment { get; set; }
+
+        [JsonProperty("sellingAndMarketing")]
+        public long? SellingAndMarketing { get; set; }
+
+        [JsonProperty("sellingGeneralAndAdmin")]
+        public long? SellingGeneralAndAdmin { get; set; }
+
+        [JsonProperty("generalAndAdmin")]
+        public long? GeneralAndAdmin { get; set; }
+
+        [JsonProperty("interestExpense")]
+        public object InterestExpense { get; set; }
+
+        [JsonProperty("incomeTax")]
+        public long? IncomeTax { get; set; }
+
+        [JsonProperty("depreciation")]
+        public long? Depreciation { get; set; }
+
+        [JsonProperty("stockBasedCompensation")]
+        public long? StockBasedCompensation { get; set; }
     }
 
     public partial class Margins
