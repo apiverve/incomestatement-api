@@ -33,9 +33,11 @@ declare module '@apiverve/incomestatement' {
       filingType:    null | string;
       filingDate:    Date | null;
       periodEnd:     Date | null;
-      income:        { [key: string]: number | null };
+      periodType:    null | string;
+      income:        Income;
       margins:       Margins;
       growth:        Growth;
+      fourthQuarter: FourthQuarter;
       formatted:     Formatted;
   }
   
@@ -46,10 +48,41 @@ declare module '@apiverve/incomestatement' {
       netIncome:       null | string;
   }
   
+  interface FourthQuarter {
+      periodStart:     Date | null;
+      periodEnd:       Date | null;
+      revenue:         number | null;
+      costOfRevenue:   number | null;
+      grossProfit:     number | null;
+      operatingIncome: number | null;
+      netIncome:       number | null;
+  }
+  
   interface Growth {
-      revenueYoY:   null;
-      netIncomeYoY: null;
-      epsYoY:       null;
+      revenueYoY:   number | null;
+      netIncomeYoY: number | null;
+      epsYoY:       number | null;
+  }
+  
+  interface Income {
+      revenue:                number | null;
+      costOfRevenue:          number | null;
+      grossProfit:            number | null;
+      grossProfitDerived:     boolean | null;
+      operatingIncome:        number | null;
+      netIncome:              number | null;
+      eps:                    number | null;
+      epsBasic:               number | null;
+      sharesOutstanding:      number | null;
+      sharesOutstandingBasic: number | null;
+      researchAndDevelopment: number | null;
+      sellingAndMarketing:    number | null;
+      sellingGeneralAndAdmin: number | null;
+      generalAndAdmin:        number | null;
+      interestExpense:        null;
+      incomeTax:              number | null;
+      depreciation:           number | null;
+      stockBasedCompensation: number | null;
   }
   
   interface Margins {
