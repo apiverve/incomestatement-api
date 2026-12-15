@@ -81,45 +81,56 @@ client = APIVerve::Incomestatement::Client.new(
     "company": "Apple Inc.",
     "cik": "0000320193",
     "fiscalYear": 2026,
-    "fiscalQuarter": 3,
-    "filingType": "10-Q",
-    "filingDate": "2026-07-31",
-    "periodEnd": "2026-06-27",
+    "fiscalQuarter": 4,
+    "filingType": "10-K",
+    "filingDate": "2026-11-03",
+    "periodEnd": "2026-09-26",
+    "periodType": "annual",
     "income": {
-      "revenue": 109417000000,
-      "costOfRevenue": 54647000000,
-      "grossProfit": 54770000000,
-      "operatingIncome": 35695000000,
-      "netIncome": 29789000000,
-      "eps": 2.02,
-      "epsBasic": 2.03,
-      "sharesOutstanding": 14714676000,
-      "sharesOutstandingBasic": 14656110000,
-      "researchAndDevelopment": 11729000000,
-      "sellingAndMarketing": 5034000000,
-      "sellingGeneralAndAdmin": 7346000000,
-      "generalAndAdmin": 2312000000,
+      "revenue": 478834000000,
+      "costOfRevenue": 245232000000,
+      "grossProfit": 233602000000,
+      "grossProfitDerived": false,
+      "operatingIncome": 158063000000,
+      "netIncome": 132175000000,
+      "eps": 8.98,
+      "epsBasic": 9.01,
+      "sharesOutstanding": 14720306000,
+      "sharesOutstandingBasic": 14661935000,
+      "researchAndDevelopment": 45765000000,
+      "sellingAndMarketing": 21134000000,
+      "sellingGeneralAndAdmin": 29774000000,
+      "generalAndAdmin": 8640000000,
       "interestExpense": null,
-      "incomeTax": 6478000000,
-      "depreciation": 9973000000,
-      "stockBasedCompensation": 10523000000
+      "incomeTax": 27062000000,
+      "depreciation": 13423000000,
+      "stockBasedCompensation": 13789000000
     },
     "margins": {
-      "grossMargin": 50.06,
-      "operatingMargin": 32.62,
-      "netMargin": 27.23,
-      "effectiveTaxRate": 18.15
+      "grossMargin": 48.79,
+      "operatingMargin": 33.01,
+      "netMargin": 27.6,
+      "effectiveTaxRate": 17.12
     },
     "growth": {
-      "revenueYoY": null,
-      "netIncomeYoY": null,
-      "epsYoY": null
+      "revenueYoY": 15.06,
+      "netIncomeYoY": 18,
+      "epsYoY": 20.38
+    },
+    "fourthQuarter": {
+      "periodStart": "2026-06-28",
+      "periodEnd": "2026-09-26",
+      "revenue": 114477000000,
+      "costOfRevenue": 59657000000,
+      "grossProfit": 54820000000,
+      "operatingIncome": 35631000000,
+      "netIncome": 30711000000
     },
     "formatted": {
-      "revenue": "$109.42B",
-      "grossProfit": "$54.77B",
-      "operatingIncome": "$35.70B",
-      "netIncome": "$29.79B"
+      "revenue": "$478.83B",
+      "grossProfit": "$233.60B",
+      "operatingIncome": "$158.06B",
+      "netIncome": "$132.18B"
     }
   }
 }
